@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOIRÉ COFFEE — Modern Luxury Specialty Coffee & Architectural Espresso Bar</title>
+  <meta name="description" content="NOIRÉ COFFEE is a modern luxury specialty coffee house offering precision-extracted espresso, ceremonial matcha, artisanal patisserie, online ordering, and private tasting bar reservations." />
+  <meta property="og:title" content="NOIRÉ COFFEE — Modern Luxury Specialty Coffee" />
+  <meta property="og:description" content="Architectural espresso bars, direct-trade micro-lots, online ordering & table reservations." />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="http://localhost:3001/" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "NOIRÉ COFFEE",
+    "servesCuisine": "Specialty Coffee & French Patisserie",
+    "priceRange": "$$$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "412 Mercer Street, SoHo",
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "postalCode": "10012",
+      "addressCountry": "US"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Header & Navigation -->
+  <header class="nc-header" id="ncHeader">
+    <div class="nc-container nc-nav-inner">
+      <a href="#home" class="nc-logo" aria-label="NOIRÉ COFFEE Home">NOIRÉ <span>COFFEE</span></a>
+      <nav class="nc-nav" id="ncNav" aria-label="Main Navigation">
+        <a href="#menu">Menu & Order</a>
+        <a href="#story">Our Story</a>
+        <a href="#experience">Our Coffee</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reservation">Reserve</a>
+        <a href="#locations">Locations</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nc-nav-actions">
+        <button class="nc-btn-ghost" id="btnTrackOpen" title="Track Order">Track</button>
+        <button class="nc-btn-ghost hidden" id="btnMyOrders">My Orders</button>
+        <button class="nc-btn-ghost" id="btnAuthOpen">Sign In</button>
+        <button class="nc-btn-ghost nc-admin-pill hidden" id="btnAdminOpen">Admin</button>
+        <button class="nc-btn-copper" id="btnCartOpen" aria-label="Open Cart">
+          Bag <span class="nc-badge-count" id="cartCount">0</span>
+        </button>
+        <button class="nc-mobile-toggle" id="btnMobileMenu" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- Hero Section (Supports 5 Architectural Concepts via Switcher, V2 Parallax Default) -->
+    <section class="nc-hero nc-hero-v2" id="heroSection">
+      <div class="nc-hero-bg" id="heroBg" style="background-image:url('./images/coffee_03.webp');"></div>
+      <div class="nc-hero-scrim"></div>
+      <div class="nc-container nc-hero-content">
+        <p class="nc-eyebrow reveal">SOHO · KYOTO · MILAN — ESTABLISHED IN ARCHITECTURE</p>
+        <h1 class="nc-hero-title reveal">The Quiet Architecture<br/>of <em>Precision Espresso</em></h1>
+        <p class="nc-hero-sub reveal">Direct-trade micro-lots roasted weekly, extracted at 9 bars on brushed copper machinery, and paired with 72-hour Normandy butter viennoiserie.</p>
+        <div class="nc-hero-ctas reveal">
+          <a href="#menu" class="nc-btn-copper nc-btn-lg">Explore Menu</a>
+          <button class="nc-btn-outline-light nc-btn-lg" id="btnHeroOrder">Order Online</button>
+          <a href="#reservation" class="nc-btn-ghost-light">Reserve a Table →</a>
+        </div>
+        <!-- 5 Hero Concept Comparator (Design Review Bar) -->
+        <div class="nc-hero-switcher" role="group" aria-label="Hero Design Concept Switcher">
+          <span>Hero Concept:</span>
+          <button class="hero-chip" data-hero="v1">V1 Split</button>
+          <button class="hero-chip active" data-hero="v2">V2 Parallax ★</button>
+          <button class="hero-chip" data-hero="v3">V3 Manifesto</button>
+          <button class="hero-chip" data-hero="v4">V4 Spotlight</button>
+          <button class="hero-chip" data-hero="v5">V5 Framed</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust & Provenance Strip -->
+    <section class="nc-trust-strip">
+      <div class="nc-container nc-trust-grid">
+        <div><strong>13 of 1,000+</strong><span>Micro-lots selected annually</span></div>
+        <div><strong>72-Hour</strong><span>Normandy butter lamination</span></div>
+        <div><strong>Direct Trade</strong><span>100% farm-gate transparency</span></div>
+        <div><strong id="flagshipClock">--:--</strong><span>SoHo Flagship Live Time</span></div>
+      </div>
+    </section>
+
+    <!-- Menu & Online Ordering Section -->
+    <section class="nc-section" id="menu">
+      <div class="nc-container">
+        <div class="nc-section-head">
+          <div>
+            <p class="nc-eyebrow">CURATED MENU & ONLINE ORDERING</p>
+            <h2>Signature Espresso & Patisserie</h2>
+          </div>
+          <div class="nc-fulfillment-bar" role="radiogroup" aria-label="Fulfillment Method">
+            <button class="fulfill-btn active" data-mode="TAKEAWAY">Takeaway</button>
+            <button class="fulfill-btn" data-mode="DINE_IN">Dine In</button>
+            <button class="fulfill-btn" data-mode="DELIVERY">Delivery</button>
+          </div>
+        </div>
+
+        <div class="nc-controls-row">
+          <div class="nc-cat-tabs" id="categoryTabs">
+            <button class="cat-tab active" data-cat="all">All Items</button>
+          </div>
+          <div class="nc-search-sort">
+            <input type="search" id="menuSearch" placeholder="Search espresso, matcha, croissant..." aria-label="Search menu" />
+            <select id="menuSort" aria-label="Sort menu">
+              <option value="featured">Featured</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="name_asc">Name: A–Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="nc-product-grid" id="productGrid">
+          <!-- Populated dynamically from /api/products -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Story Editorial Section -->
+    <section class="nc-section nc-surface-dark" id="story">
+      <div class="nc-container nc-story-grid">
+        <div class="nc-story-media">
+          <img src="./images/coffee_11.webp" alt="NOIRÉ COFFEE roasted single-origin beans" loading="lazy" />
+        </div>
+        <div class="nc-story-copy">
+          <p class="nc-eyebrow nc-text-copper">OUR STORY & HERITAGE</p>
+          <h2>Crafted Like Space.<br/>Poured With Restraint.</h2>
+          <p>Founded by architects and Q-graders, NOIRÉ COFFEE strips away café noise in favor of tactile travertine, warm walnut acoustics, and hyper-seasonal washed lots from Ethiopia, Panama, and Colombia.</p>
+          <p>Every harvest is cup-scored above 88.5 points, roasted in 12kg cast-iron drums within 72 hours of service, and paired with pastry baked at 4:00 AM daily.</p>
+          <div class="nc-story-metrics">
+            <div><strong>88.5+</strong><span>SCA Cupping Floor</span></div>
+            <div><strong>93.5°C</strong><span>Precision PID Extraction</span></div>
+            <div><strong>4 Farms</strong><span>Exclusive Direct Lots</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Coffee Experience Stepper -->
+    <section class="nc-section" id="experience">
+      <div class="nc-container">
+        <p class="nc-eyebrow">THE COFFEE EXPERIENCE</p>
+        <h2>From High-Altitude Harvest to Porcelain</h2>
+        <div class="nc-exp-grid">
+          <div class="nc-exp-steps" id="expSteps">
+            <button class="exp-step active" data-step="0"><span>01</span><strong>Direct Harvest</strong><p>Hand-picked ripe cherries at 1,900m–2,200m elevation.</p></button>
+            <button class="exp-step" data-step="1"><span>02</span><strong>Cast-Iron Roasting</strong><p>Precision light-medium profiles preserving floral aromatics.</p></button>
+            <button class="exp-step" data-step="2"><span>03</span><strong>9-Bar Extraction</strong><p>Remineralized water calibrated to 65 ppm TDS.</p></button>
+            <button class="exp-step" data-step="3"><span>04</span><strong>Sensory Pour</strong><p>Served in hand-thrown matte ceramic vessels.</p></button>
+          </div>
+          <div class="nc-exp-visual">
+            <img id="expImage" src="./images/coffee_12.webp" alt="Coffee roasting and preparation stage" loading="lazy" />
+            <div class="nc-exp-caption" id="expCaption">Stage 01 — Single-estate Ethiopian & Colombian micro-lots selected directly at origin.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="nc-section nc-surface-warm" id="gallery">
+      <div class="nc-container">
+        <p class="nc-eyebrow">VISUAL ARCHIVE</p>
+        <h2>Interior, Espresso Bar & Viennoiserie</h2>
+        <div class="nc-gallery-grid">
+          <figure><img src="./images/coffee_01.webp" alt="Double Espresso Crema" loading="lazy"><figcaption>Double Ristretto</figcaption></figure>
+          <figure><img src="./images/coffee_02.webp" alt="Artisan Cappuccino" loading="lazy"><figcaption>Microfoam Cappuccino</figcaption></figure>
+          <figure><img src="./images/coffee_03.webp" alt="SoHo Espresso Bar Interior" loading="lazy"><figcaption>Architectural Lounge</figcaption></figure>
+          <figure><img src="./images/coffee_07.webp" alt="Ceremonial Uji Matcha" loading="lazy"><figcaption>Uji Ceremonial Matcha</figcaption></figure>
+          <figure><img src="./images/coffee_08.webp" alt="Normandy Butter Croissant" loading="lazy"><figcaption>72h Butter Croissant</figcaption></figure>
+          <figure><img src="./images/coffee_10.webp" alt="Espresso Tiramisu" loading="lazy"><figcaption>House Tiramisu</figcaption></figure>
+          <figure><img src="./images/coffee_13.webp" alt="Pour-Over Chemex Extraction" loading="lazy"><figcaption>Single-Origin Pour-Over</figcaption></figure>
+          <figure><img src="./images/coffee_14.webp" alt="Artisan Latte Art" loading="lazy"><figcaption>Velvet Flat White</figcaption></figure>
+          <figure><img src="./images/coffee_15.webp" alt="Small-Batch Roasting Drum" loading="lazy"><figcaption>Micro-Lot Roasting</figcaption></figure>
+          <figure><img src="./images/coffee_16.webp" alt="Cold Brew Glass Service" loading="lazy"><figcaption>18h Kyoto Cold Brew</figcaption></figure>
+          <figure><img src="./images/coffee_17.webp" alt="Pastry Counter Selection" loading="lazy"><figcaption>Morning Viennoiserie</figcaption></figure>
+          <figure><img src="./images/coffee_18.webp" alt="Espresso Bar Detail" loading="lazy"><figcaption>Brass & Travertine Bar</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Reviews Section -->
+    <section class="nc-section" id="reviews">
+      <div class="nc-container">
+        <div class="nc-section-head">
+          <div>
+            <p class="nc-eyebrow">VERIFIED GUEST IMPRESSIONS</p>
+            <h2>Customer Reviews</h2>
+          </div>
+          <button class="nc-btn-outline" id="btnReviewOpen">Write a Review</button>
+        </div>
+        <div class="nc-reviews-grid" id="reviewsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Table Reservation Section -->
+    <section class="nc-section nc-surface-dark" id="reservation">
+      <div class="nc-container nc-reserve-grid">
+        <div>
+          <p class="nc-eyebrow nc-text-copper">PRIVATE TASTING & LOUNGE</p>
+          <h2>Reserve Your Table</h2>
+          <p>Book a seat at our Copper Tasting Bar for guided pour-over flights, or reserve a quiet marble table in our Main Lounge.</p>
+          <ul class="nc-hours-list">
+            <li><span>Monday – Friday</span><span>07:00 – 20:00</span></li>
+            <li><span>Saturday – Sunday</span><span>08:00 – 21:00</span></li>
+            <li><span>Omakase Tasting Bar</span><span>10:00 – 17:00</span></li>
+          </ul>
+        </div>
+        <form class="nc-card-form" id="reservationForm">
+          <h3>Instant Table Booking</h3>
+          <div class="nc-form-row">
+            <label>Full Name *<input type="text" name="guest_name" required /></label>
+            <label>Email *<input type="email" name="guest_email" required /></label>
+          </div>
+          <div class="nc-form-row">
+            <label>Date *<input type="date" name="reservation_date" required /></label>
+            <label>Time *
+              <select name="reservation_time" required>
+                <option value="09:00">09:00</option><option value="10:30">10:30</option>
+                <option value="12:00">12:00</option><option value="14:00">14:00</option>
+                <option value="16:00">16:00</option><option value="18:00">18:00</option>
+              </select>
+            </label>
+          </div>
+          <div class="nc-form-row">
+            <label>Guests *
+              <select name="party_size">
+                <option value="1">1 Guest</option><option value="2" selected>2 Guests</option>
+                <option value="4">4 Guests</option><option value="6">6 Guests</option>
+                <option value="8">8 Guests</option>
+              </select>
+            </label>
+            <label>Seating Area
+              <select name="seating_area">
+                <option value="Main Lounge">Main Lounge</option>
+                <option value="Copper Tasting Bar">Copper Tasting Bar</option>
+                <option value="Courtyard Terrace">Courtyard Terrace</option>
+              </select>
+            </label>
+          </div>
+          <label>Special Requests<input type="text" name="special_requests" placeholder="Dietary notes, occasion..." /></label>
+          <button type="submit" class="nc-btn-copper nc-btn-full">Confirm Reservation</button>
+          <div class="nc-form-msg" id="reservationMsg"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Locations, FAQ & Contact -->
+    <section class="nc-section" id="locations">
+      <div class="nc-container nc-loc-grid">
+        <div class="nc-loc-card">
+          <p class="nc-eyebrow">FLAGSHIP HOUSE</p>
+          <h3>SoHo — New York</h3>
+          <p>412 Mercer Street, New York, NY 10012</p>
+          <p>Tel: +1 (212) 555-0148 · concierge@noirecoffee.com</p>
+          <div class="nc-map-frame" aria-label="Flagship Map Coordinates">
+            <span>40.7233° N, 74.0001° W · Mercer St & Prince St · 2 min from Prince St Station</span>
+          </div>
+        </div>
+        <div class="nc-faq-box" id="faq">
+          <p class="nc-eyebrow">FREQUENTLY ASKED</p>
+          <h3>Quick Answers</h3>
+          <details open><summary>Do you offer oat, almond, and soy milk?</summary><p>Yes — barista-grade organic oat, almond, and soy milks are selectable on every espresso and matcha drink.</p></details>
+          <details><summary>How quickly is Takeaway prepared?</summary><p>Standard espresso and pastry takeaway orders are ready in 6–10 minutes; live tracking updates in real time.</p></details>
+          <details><summary>Are your beans roasted on-site?</summary><p>All NOIRÉ micro-lots are roasted in small 12kg batches every Monday and Thursday.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Newsletter -->
+    <section class="nc-section nc-surface-warm" id="contact">
+      <div class="nc-container nc-contact-grid">
+        <form class="nc-card-form light" id="contactForm">
+          <p class="nc-eyebrow">DIRECT CONCIERGE</p>
+          <h3>Contact Us</h3>
+          <div class="nc-form-row">
+            <label>Name *<input type="text" name="name" required /></label>
+            <label>Email *<input type="email" name="email" required /></label>
+          </div>
+          <label>Subject *<input type="text" name="subject" required /></label>
+          <label>Message *<textarea name="message" rows="3" required></textarea></label>
+          <button type="submit" class="nc-btn-espresso">Send Inquiry</button>
+          <div class="nc-form-msg" id="contactMsg"></div>
+        </form>
+        <div class="nc-newsletter-box">
+          <p class="nc-eyebrow">PRIVATE DISPATCH</p>
+          <h3>Join the NOIRÉ Journal</h3>
+          <p>Receive early access to rare Gesha micro-lot releases, private cupping invitations, and architectural house openings. Use code <strong>NOIRE10</strong> for 10% off your first online order.</p>
+          <form id="newsletterForm" class="nc-inline-form">
+            <input type="email" name="email" placeholder="your@email.com" required />
+            <button type="submit" class="nc-btn-copper">Subscribe</button>
+          </form>
+          <div class="nc-form-msg" id="newsletterMsg"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="nc-footer">
+    <div class="nc-container nc-footer-grid">
+      <div>
+        <div class="nc-logo">NOIRÉ <span>COFFEE</span></div>
+        <p class="nc-footer-desc">Modern architectural luxury coffee house & direct-trade specialty roaster.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="#menu">Menu & Ordering</a>
+        <a href="#story">Our Story</a>
+        <a href="#reservation">Table Reservations</a>
+        <a href="#locations">Flagship Locations</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <button class="nc-link-btn" data-legal="privacy">Privacy Policy</button>
+        <button class="nc-link-btn" data-legal="terms">Terms & Conditions</button>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="nc-container nc-footer-bottom">
+      <span>© 2026 NOIRÉ COFFEE. All rights reserved.</span>
+      <span>Demo Admin: admin@noirecoffee.com / NoireAdmin!2026</span>
+    </div>
+  </footer>
+
+  <!-- Drink Customizer / Product Detail Modal -->
+  <div class="nc-modal hidden" id="productModal" role="dialog" aria-modal="true">
+    <div class="nc-modal-card">
+      <button class="nc-modal-close" data-close="productModal">×</button>
+      <div id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Slide-over Cart & Checkout Drawer -->
+  <aside class="nc-drawer hidden" id="cartDrawer" aria-label="Shopping Cart">
+    <div class="nc-drawer-head">
+      <h3>Your Order Bag</h3>
+      <button class="nc-modal-close" data-close="cartDrawer">×</button>
+    </div>
+    <div class="nc-drawer-body" id="cartItems"></div>
+    <div class="nc-drawer-foot">
+      <div class="nc-coupon-row">
+        <input type="text" id="couponInput" placeholder="Promo code (e.g. NOIRE10)" />
+      </div>
+      <div class="nc-totals" id="cartTotals"></div>
+      <form id="checkoutForm" class="nc-checkout-fields">
+        <input type="text" name="customer_name" placeholder="Full Name *" required />
+        <input type="email" name="customer_email" placeholder="Email Address *" required />
+        <input type="text" name="delivery_address" id="deliveryAddrInput" placeholder="Delivery Address (for Delivery)" class="hidden" />
+        <input type="text" name="table_number" id="tableNumInput" placeholder="Table Number (for Dine In)" class="hidden" />
+        <button type="submit" class="nc-btn-copper nc-btn-full">Place Order</button>
+      </form>
+      <div class="nc-form-msg" id="checkoutMsg"></div>
+    </div>
+  </aside>
+
+  <!-- Auth Modal -->
+  <div class="nc-modal hidden" id="authModal" role="dialog" aria-modal="true">
+    <div class="nc-modal-card nc-modal-sm">
+      <button class="nc-modal-close" data-close="authModal">×</button>
+      <div class="nc-auth-tabs">
+        <button class="auth-tab active" data-auth="login">Sign In</button>
+        <button class="auth-tab" data-auth="register">Create Account</button>
+      </div>
+      <form id="loginForm">
+        <label>Email<input type="email" name="email" required value="admin@noirecoffee.com" /></label>
+        <label>Password<input type="password" name="password" required value="NoireAdmin!2026" /></label>
+        <button type="submit" class="nc-btn-copper nc-btn-full">Sign In</button>
+      </form>
+      <form id="registerForm" class="hidden">
+        <label>Full Name<input type="text" name="full_name" required /></label>
+        <label>Email<input type="email" name="email" required /></label>
+        <label>Password (8+ chars)<input type="password" name="password" minlength="8" required /></label>
+        <button type="submit" class="nc-btn-copper nc-btn-full">Create Account</button>
+      </form>
+      <div class="nc-form-msg" id="authMsg"></div>
+    </div>
+  </div>
+
+  <!-- Order Tracking Modal -->
+  <div class="nc-modal hidden" id="trackModal" role="dialog" aria-modal="true">
+    <div class="nc-modal-card nc-modal-sm">
+      <button class="nc-modal-close" data-close="trackModal">×</button>
+      <h3>Track Your Order</h3>
+      <form id="trackForm" class="nc-inline-form">
+        <input type="text" id="trackInput" placeholder="e.g. NC-2026-1001" required />
+        <button type="submit" class="nc-btn-copper">Track</button>
+      </form>
+      <div id="trackResult" class="nc-track-result"></div>
+    </div>
+  </div>
+
+  <!-- Review Modal -->
+  <div class="nc-modal hidden" id="reviewModal" role="dialog" aria-modal="true">
+    <div class="nc-modal-card nc-modal-sm">
+      <button class="nc-modal-close" data-close="reviewModal">×</button>
+      <h3>Share Your Experience</h3>
+      <form id="reviewForm">
+        <label>Your Name *<input type="text" name="author_name" required /></label>
+        <label>Rating *
+          <select name="rating"><option value="5">5 Stars — Exceptional</option><option value="4">4 Stars — Great</option><option value="3">3 Stars — Good</option></select>
+        </label>
+        <label>Review *<textarea name="comment" rows="3" required></textarea></label>
+        <button type="submit" class="nc-btn-copper nc-btn-full">Publish Review</button>
+      </form>
+      <div class="nc-form-msg" id="reviewMsg"></div>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div class="nc-modal hidden" id="adminModal" role="dialog" aria-modal="true">
+    <div class="nc-modal-card nc-modal-xl">
+      <button class="nc-modal-close" data-close="adminModal">×</button>
+      <div class="nc-admin-head">
+        <h2>NOIRÉ COFFEE — Executive Admin Console</h2>
+        <button class="nc-btn-outline" id="btnRefreshAdmin">Refresh Data</button>
+      </div>
+      <div id="adminBody">Loading dashboard...</div>
+    </div>
+  </div>
+
+  <!-- Legal Modal -->
+  <div class="nc-modal hidden" id="legalModal" role="dialog" aria-modal="true">
+    <div class="nc-modal-card nc-modal-sm">
+      <button class="nc-modal-close" data-close="legalModal">×</button>
+      <div id="legalBody"></div>
+    </div>
+  </div>
+
+  
+  <!-- Customer Order History Modal -->
+  <div class="nc-modal hidden" id="ordersModal" role="dialog" aria-modal="true" aria-label="Order History">
+    <div class="nc-modal-card nc-modal-md">
+      <button class="nc-modal-close" data-close="ordersModal">×</button>
+      <h3>Your Order History</h3>
+      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem;">Live orders synced with your NOIRÉ COFFEE account.</p>
+      <div id="ordersHistoryList">Loading orders...</div>
+    </div>
+  </div>
+
+  <!-- Mobile Sticky Quick-Order Bar -->
+  <div class="nc-mobile-bar" id="ncMobileBar" aria-label="Quick Order Bar">
+    <div>
+      <strong id="mobCartCount">0 items</strong>
+      <span id="mobCartTotal">$0.00</span>
+    </div>
+    <button class="nc-btn-copper" id="btnMobCartOpen">View Order</button>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
