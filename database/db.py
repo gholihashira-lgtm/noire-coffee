@@ -62,6 +62,12 @@ CREATE TABLE IF NOT EXISTS products (
     is_beverage INTEGER NOT NULL DEFAULT 1,
     stock INTEGER NOT NULL DEFAULT 100 CHECK(stock >= 0),
     is_active INTEGER NOT NULL DEFAULT 1,
+    sku TEXT DEFAULT '',
+    name_fa TEXT DEFAULT '',
+    description_fa TEXT DEFAULT '',
+    mobile_image_url TEXT DEFAULT '',
+    is_demo INTEGER DEFAULT 1,
+    status TEXT DEFAULT 'PUBLISHED',
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 

@@ -232,36 +232,44 @@ def list_products(
     q: Optional[str] = None,
     badge: Optional[str] = None,
     sort: Optional[str] = Query(default="featured"),
+    page: int = Query(default=1, ge=1),
+    limit: int = Query(default=24, ge=1, le=200),
 ):
     conn = get_connection()
     try:
-        sql = """
-            SELECT p.*, c.name AS category_name, c.slug AS category_slug
+        where_sql = """
             FROM products p
             JOIN categories c ON c.id = p.category_id
             WHERE p.is_active = 1
         """
         params = []
         if category and category != "all":
-            sql += " AND c.slug = ?"
+            where_sql += " AND c.slug = ?"
             params.append(category)
         if badge:
-            sql += " AND p.badge = ?"
+            where_sql += " AND p.badge = ?"
             params.append(badge)
         if q:
             like = f"%{q.strip()}%"
-            sql += " AND (p.name LIKE ? OR p.description LIKE ? OR p.tasting_notes LIKE ? OR p.origin LIKE ?)"
-            params.extend([like, like, like, like])
+            where_sql += " AND (p.name LIKE ? OR p.name_fa LIKE ? OR p.description LIKE ? OR p.description_fa LIKE ? OR p.tasting_notes LIKE ? OR p.origin LIKE ? OR p.sku LIKE ?)"
+            params.extend([like, like, like, like, like, like, like])
+        total = conn.execute("SELECT COUNT(*) " + where_sql, params).fetchone()[0]
         order_map = {
             "featured": "p.id ASC",
             "price_asc": "p.base_price ASC",
             "price_desc": "p.base_price DESC",
             "name_asc": "p.name ASC",
         }
-        sql += f" ORDER BY {order_map.get(sort, 'p.id ASC')}"
-        rows = conn.execute(sql, params).fetchall()
+        offset = (page - 1) * limit
+        sql = f"SELECT p.*, c.name AS category_name, c.slug AS category_slug {where_sql} ORDER BY {order_map.get(sort, 'p.id ASC')} LIMIT ? OFFSET ?"
+        rows = conn.execute(sql, params + [limit, offset]).fetchall()
+        total_pages = max(1, (total + limit - 1) // limit)
         return {
             "products": [dict(r) for r in rows],
+            "total": total,
+            "page": page,
+            "limit": limit,
+            "total_pages": total_pages,
             "modifiers": {"sizes": SIZE_SURCHARGE, "milks": MILK_SURCHARGE, "addons": ADDON_PRICES},
         }
     finally:
@@ -656,9 +664,11 @@ def sitemap():
 def serve_i18n_css():
     return FileResponse(str(BASE_DIR / "frontend" / "i18n_boost.css"), media_type="text/css")
 
+
 @app.get("/i18n_boost.js")
 def serve_i18n_js():
     return FileResponse(str(BASE_DIR / "frontend" / "i18n_boost.js"), media_type="application/javascript")
+
 
 @app.get("/health")
 def health():
@@ -668,3 +678,16 @@ def health():
 @app.get("/", response_class=HTMLResponse)
 def serve_home():
     return FileResponse(str(BASE_DIR / "frontend" / "index.html"))
+
+def _s7_coffee_price_lookup(conn, product_id, variant_id):
+    row = conn.execute("SELECT name, base_price, stock FROM products WHERE id=? AND is_active=1", (product_id,)).fetchone()
+    if not row:
+        raise HTTPException(status_code=404, detail=f"Product {product_id} not found.")
+    return row["name"], float(row["base_price"]), int(row["stock"])
+
+import sys as _s7_sys
+for _s7_shared_cand in (Path(__file__).resolve().parents[1] / "shared", Path(__file__).resolve().parents[2] / "shared"):
+    if _s7_shared_cand.exists() and str(_s7_shared_cand) not in _s7_sys.path:
+        _s7_sys.path.insert(0, str(_s7_shared_cand))
+from utilities.global_commerce_routes import create_global_commerce_router as _create_gc_router
+app.include_router(_create_gc_router("coffee", get_connection, require_admin, _s7_coffee_price_lookup))
