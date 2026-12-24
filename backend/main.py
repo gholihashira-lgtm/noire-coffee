@@ -652,6 +652,14 @@ def sitemap():
     return Response(content=xml, media_type="application/xml")
 
 
+@app.get("/i18n_boost.css")
+def serve_i18n_css():
+    return FileResponse(str(BASE_DIR / "frontend" / "i18n_boost.css"), media_type="text/css")
+
+@app.get("/i18n_boost.js")
+def serve_i18n_js():
+    return FileResponse(str(BASE_DIR / "frontend" / "i18n_boost.js"), media_type="application/javascript")
+
 @app.get("/health")
 def health():
     return {"status": "ok", "service": "noire-coffee", "port": 3001}
