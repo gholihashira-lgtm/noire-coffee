@@ -4,12 +4,13 @@
   const SITE_KEY = document.getElementById('productGrid') ? 'coffee' : document.getElementById('catalogGrid') ? 'fashion' : 'jewelry';
   let DB_PROMISE = null;
   let FULL_PRODUCTS = null;
+  const IMG_VER = 's8v3';
   const FA_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
   const toFa = (s) => String(s).replace(/\d/g, (d) => FA_DIGITS[+d]);
 
   function loadStaticDB() {
     if (!DB_PROMISE) {
-      DB_PROMISE = origFetch('./static_data.json').then((r) => r.json()).then((d) => { FULL_PRODUCTS = build10kProducts(d); return d; });
+      DB_PROMISE = origFetch('./static_data.json?v=' + Date.now()).then((r) => r.json()).then((d) => { FULL_PRODUCTS = build10kProducts(d); return d; });
     }
     return DB_PROMISE;
   }
@@ -27,52 +28,59 @@
     return Object.assign({}, p, { final_price: finalPrice, price_breakdown: { gold_value: Number(goldVal.toFixed(2)), making_charge: Number(making.toFixed(2)), stone_cost: Number(stone.toFixed(2)), discount: Number(disc.toFixed(2)), final_price: finalPrice, rate_24k_per_gram: rate24 } });
   }
 
-
-  function pickSemanticImg(site, text) {
+  function pickStem(site, text, seed) {
     const s = String(text || '').toLowerCase();
+    const n = Math.abs(Number(seed || 0));
+    const pick = (arr) => arr[n % arr.length];
     if (site === 'coffee') {
-      if (/croissant|کروسان|bakery|نان|sandwich|ساندویچ|breakfast|صبحانه|brioche|pain/.test(s)) return './images/cat_croissant.webp';
-      if (/cheesecake|چیزکیک|tiramisu|تیرامیسو|cake|کیک|cookie|کوکی|dessert|دسر|pastry|شیرینی/.test(s)) return './images/cat_dessert.webp';
-      if (/matcha|ماچا|tea|چای|herbal|دمنوش/.test(s)) return './images/cat_matcha.webp';
-      if (/cold|کلد|tonic|تونیک|iced|سرد|smoothie|اسموتی|آیس/.test(s)) return './images/cat_cold.webp';
-      if (/v60|وی‌سیکستی|pour|دمی|chemex|brewed|فیلتر/.test(s)) return './images/cat_pourover.webp';
-      if (/bean|دانه|equip|تجهیز|grinder|accessory|اکسسوری|gift|هدیه/.test(s)) return './images/cat_beans.webp';
-      if (/latte|لاته|cappuccino|کاپوچینو|flat white|فلت وایت|mocha|موکا|milkshake|chocolate|cortado/.test(s)) return './images/cat_latte.webp';
-      return './images/cat_espresso.webp';
+      if (/croissant|کروسان|bakery|نان|sandwich|ساندویچ|breakfast|صبحانه|brioche|pain/.test(s)) return pick(['cat_croissant', 'cat_croissant_2']);
+      if (/cheesecake|چیزکیک|tiramisu|تیرامیسو|cake|کیک|cookie|کوکی|dessert|دسر|pastry|شیرینی|tart/.test(s)) return pick(['cat_dessert', 'cat_dessert_2']);
+      if (/matcha|ماچا|tea|چای|herbal|دمنوش/.test(s)) return 'cat_matcha';
+      if (/cold|کلد|tonic|تونیک|iced|سرد|smoothie|اسموتی|frappe|آیس/.test(s)) return pick(['cat_cold', 'cat_cold_2']);
+      if (/v60|وی‌سیکستی|pour|دمی|chemex|کمکس|aeropress|brewed|فیلتر|syphon/.test(s)) return pick(['cat_pourover', 'cat_pourover_2']);
+      if (/bean|دانه|equip|تجهیز|grinder|آسیاب|kettle|accessory|اکسسوری|gift|هدیه|roast|بسته/.test(s)) return pick(['cat_beans', 'cat_beans_2']);
+      if (/latte|لاته|cappuccino|کاپوچینو|flat white|فلت وایت|mocha|موکا|milkshake|شیک|chocolate|چاکلت|cortado|کورتادو|macchiato/.test(s)) return pick(['cat_latte', 'cat_latte_2']);
+      return pick(['cat_espresso', 'cat_espresso_2', 'cat_espresso_3']);
     }
     if (site === 'fashion') {
-      if (/bag|tote|کیف|clutch|handbag/.test(s)) return './images/cat_bag.webp';
-      if (/boot|shoe|sneaker|loafer|بوت|کفش|کتانی/.test(s)) return './images/cat_shoes.webp';
-      if (/dress|پیراهن مجلسی|skirt|دامن|gown/.test(s)) return './images/cat_dress.webp';
-      if (/coat|پالتو|بارانی|trench|overcoat|کاپشن/.test(s)) return './images/cat_coat.webp';
-      if (/suit|کت‌وشلوار|blazer|بلیزر|jacket|کت /.test(s)) return './images/cat_suit.webp';
-      if (/trouser|pant|شلوار|jean|جین|denim/.test(s)) return './images/cat_trousers.webp';
-      if (/watch|ساعت|belt|کمربند|hat|کلاه|scarf|شال|accessor|اکسسوری/.test(s)) return './images/cat_acc.webp';
-      return './images/cat_knit.webp';
+      if (/bag|tote|کیف|clutch|handbag|backpack|کوله/.test(s)) return pick(['cat_bag', 'cat_bag_2']);
+      if (/boot|shoe|sneaker|loafer|بوت|کفش|کتانی|کالج/.test(s)) return pick(['cat_shoes', 'cat_shoes_2']);
+      if (/dress|پیراهن مجلسی|لباس شب|skirt|دامن|gown|column/.test(s)) return pick(['cat_dress', 'cat_dress_2']);
+      if (/coat|پالتو|بارانی|trench|overcoat|parka|کاپشن/.test(s)) return pick(['cat_coat', 'cat_coat_2']);
+      if (/suit|کت‌وشلوار|blazer|بلیزر|jacket|کت |tailored/.test(s)) return pick(['cat_suit', 'cat_suit_2']);
+      if (/trouser|pant|شلوار|jean|جین|denim|selvedge/.test(s)) return pick(['cat_trousers', 'cat_trousers_2']);
+      if (/watch|ساعت|belt|کمربند|hat|کلاه|scarf|شال|accessor|اکسسوری|sunglass/.test(s)) return pick(['cat_acc', 'cat_acc_2']);
+      return pick(['cat_knit', 'cat_knit_2']);
     }
-    if (/men|مردانه|curb/.test(s)) return './images/cat_men.webp';
-    if (/set|سرویس|نیم‌ست|bridal|عروس/.test(s)) return './images/cat_set.webp';
-    if (/earring|گوشواره|stud|hoop/.test(s)) return './images/cat_earrings.webp';
-    if (/bracelet|دستبند|bangle|النگو|cuff|تنیس/.test(s)) return './images/cat_bracelet.webp';
-    if (/necklace|گردنبند|chain|زنجیر|pendant|آویز|پلاک|collar/.test(s)) return './images/cat_necklace.webp';
-    if (/emerald|زمرد|ruby|یاقوت|sapphire|turquoise|فیروزه|onyx|اونیکس/.test(s)) return './images/cat_gem.webp';
-    if (/signet|سیگنت|band|حلقه ازدواج|24k|۲۴ عیار/.test(s)) return './images/cat_ring_signet.webp';
-    return './images/cat_ring_diamond.webp';
+    if (/men|مردانه|curb|کوبایی/.test(s)) return pick(['cat_men', 'cat_men_2']);
+    if (/set|سرویس|نیم‌ست|bridal|عروس/.test(s)) return pick(['cat_set', 'cat_set_2']);
+    if (/earring|گوشواره|stud|hoop|آویز گوش/.test(s)) return pick(['cat_earrings', 'cat_earrings_2']);
+    if (/bracelet|دستبند|bangle|النگو|cuff|تنیس/.test(s)) return pick(['cat_bracelet', 'cat_bracelet_2']);
+    if (/necklace|گردنبند|chain|زنجیر|pendant|آویز|پلاک|collar|طوق/.test(s)) return pick(['cat_necklace', 'cat_necklace_2']);
+    if (/emerald|زمرد|ruby|یاقوت|sapphire|turquoise|فیروزه|onyx|اونیکس|morganite/.test(s)) return pick(['cat_gem', 'cat_gem_2']);
+    if (/signet|سیگنت|band|حلقه ازدواج|24k|۲۴ عیار/.test(s)) return pick(['cat_ring_signet', 'cat_ring_signet_2']);
+    return pick(['cat_ring_diamond', 'cat_ring_diamond_2']);
+  }
+
+  function withVer(u) {
+    if (!u) return u;
+    return u.includes('?') ? u : `${u}?v=${IMG_VER}`;
   }
 
   function fixImg(u, fallback) {
-    if (!u) return fallback;
+    if (!u) return withVer(fallback);
     let s = String(u).replace('_desktop.webp', '.webp');
     if (s.startsWith('/images/')) s = '.' + s;
-    return s;
+    return withVer(s);
   }
 
   function build10kProducts(data) {
     const base = (data.flagship_products || []).map((p, i) => {
       const copy = Object.assign({}, p);
-      const fb = `./images/${SITE_KEY}_${String((i % 54) + 1).padStart(2, '0')}.webp`;
+      const stem = pickStem(SITE_KEY, `${p.name || ''} ${p.name_fa || ''} ${p.category_slug || p.collection_slug || ''} ${p.gemstone || ''}`, i);
+      const fb = `./images/${stem}.webp`;
       copy.image_url = fixImg(copy.image_url, fb);
-      copy.mobile_image_url = fixImg(copy.mobile_image_url, copy.image_url);
+      copy.mobile_image_url = fixImg(copy.mobile_image_url, `./images/${stem}_mobile.webp`);
       if (Array.isArray(copy.gallery)) copy.gallery = copy.gallery.map((g) => fixImg(g, copy.image_url));
       return copy;
     });
@@ -81,16 +89,18 @@
     if (SITE_KEY === 'coffee') {
       const catById = {}; (data.categories || []).forEach((c) => { catById[c.id] = c; });
       let idx = 0;
-      for (let oi = 0; oi < tbl.origins.length; oi++) {
-        const [oEn, oFa] = tbl.origins[oi];
-        for (let si = 0; si < tbl.styles.length; si++) {
-          const [sEn, sFa, catId, isBev, baseP] = tbl.styles[si];
-          for (let ei = 0; ei < tbl.editions.length; ei++) {
-            const [eEn, eFa] = tbl.editions[ei];
+      // Interleaved order: edition -> origin -> style so every neighboring card is a different drink/pastry & studio photo!
+      for (let ei = 0; ei < tbl.editions.length; ei++) {
+        const [eEn, eFa] = tbl.editions[ei];
+        for (let oi = 0; oi < tbl.origins.length; oi++) {
+          const [oEn, oFa] = tbl.origins[oi];
+          for (let si = 0; si < tbl.styles.length; si++) {
+            const [sEn, sFa, catId, isBev, baseP] = tbl.styles[si];
             idx++; if (idx <= 12) continue;
-            const pid = idx, pad = String(pid).padStart(5, '0'), imgNum = String(((pid - 1) % 54) + 1).padStart(2, '0');
+            const pid = idx, pad = String(pid).padStart(5, '0');
             const cat = catById[catId] || { name: 'Coffee', name_fa: 'قهوه تخصصی', slug: 'espresso' };
             const sFaClean = String(sFa).replace(/V60/gi, 'وی‌سیکستی');
+            const stem = pickStem('coffee', `${sEn} ${sFa} ${cat.slug}`, ei + oi + pid);
             base.push({
               id: pid, category_id: catId, category_name: cat.name, category_name_fa: cat.name_fa || cat.name, category_slug: cat.slug,
               name: `${oEn} ${sEn} — ${eEn} #${pad}`,
@@ -102,8 +112,8 @@
               tasting_notes_fa: 'کاکائوی تلخ · برگاموت · فندق برشته',
               origin: oEn, roast_level: ((oi + ei) % 5) + 1,
               base_price: Number((baseP + ((oi * 7 + ei * 3) % 19) * 0.45).toFixed(2)),
-              image_url: pickSemanticImg('coffee', `${sEn} ${sFa} ${cat.slug}`),
-              mobile_image_url: `./images/coffee_${imgNum}_mobile.webp`,
+              image_url: `./images/${stem}.webp?v=${IMG_VER}`,
+              mobile_image_url: `./images/${stem}_mobile.webp?v=${IMG_VER}`,
               badge: pid % 3 === 0 ? tbl.badges[pid % tbl.badges.length] : null,
               is_beverage: isBev ? 1 : 0, stock: 15 + ((pid * 13) % 180), is_active: 1
             });
@@ -113,18 +123,21 @@
     } else if (SITE_KEY === 'fashion') {
       const catById = {}; (data.categories || []).forEach((c) => { catById[c.id] = c; });
       let idx = 0;
-      for (let mi = 0; mi < tbl.materials.length; mi++) {
-        const [mEn, mFa] = tbl.materials[mi];
-        for (let si = 0; si < tbl.silhouettes.length; si++) {
-          const [sEn, sFa, catId, gender, baseP] = tbl.silhouettes[si];
-          for (let ci = 0; ci < tbl.capsules.length; ci++) {
-            const [cEn, cFa, color] = tbl.capsules[ci];
+      // Interleaved order: capsule -> material -> silhouette so every neighboring card is a different garment & studio photo!
+      for (let ci = 0; ci < tbl.capsules.length; ci++) {
+        const [cEn, cFa, color] = tbl.capsules[ci];
+        for (let mi = 0; mi < tbl.materials.length; mi++) {
+          const [mEn, mFa] = tbl.materials[mi];
+          for (let si = 0; si < tbl.silhouettes.length; si++) {
+            const [sEn, sFa, catId, gender, baseP] = tbl.silhouettes[si];
             idx++; if (idx <= 12) continue;
-            const pid = idx, pad = String(pid).padStart(5, '0'), imgNum = String(((pid - 1) % 54) + 1).padStart(2, '0'), img2 = String((pid % 54) + 1).padStart(2, '0');
+            const pid = idx, pad = String(pid).padStart(5, '0');
             const price = Number((baseP + ((mi * 11 + ci * 7) % 25) * 12.0).toFixed(2));
             const sale = pid % 5 === 0 ? Number((price * 0.85).toFixed(2)) : null;
             const cat = catById[catId] || { name: 'Atelier', name_fa: 'پوشاک آتلیه', slug: 'coats' };
             const stk = 10 + (pid % 20);
+            const stem = pickStem('fashion', `${sEn} ${sFa} ${cat.slug}`, ci + mi + pid);
+            const stemAlt = pickStem('fashion', `${sEn} ${sFa} ${cat.slug}`, ci + mi + pid + 1);
             base.push({
               id: pid, category_id: catId, category_name: cat.name, category_name_fa: cat.name_fa || cat.name, category_slug: cat.slug,
               name: `${mEn} ${sEn} — ${cEn} #${pad}`,
@@ -134,9 +147,9 @@
               description: `Architectural ${sEn} in ${mEn} (${cEn}).`,
               description_fa: `${sFa} با برش معماری از جنس ${mFa}، کالکشن ${cFa} آتلیه ۰۹.`,
               price, sale_price: sale,
-              image_url: pickSemanticImg('fashion', `${sEn} ${sFa} ${cat.slug}`),
-              mobile_image_url: `./images/fashion_${imgNum}_mobile.webp`,
-              gallery: [`./images/fashion_${imgNum}.webp`, `./images/fashion_${img2}.webp`],
+              image_url: `./images/${stem}.webp?v=${IMG_VER}`,
+              mobile_image_url: `./images/${stem}_mobile.webp?v=${IMG_VER}`,
+              gallery: [`./images/${stem}.webp?v=${IMG_VER}`, `./images/${stemAlt}.webp?v=${IMG_VER}`],
               delivery_eta: '2-4 Business Days', is_bestseller: pid % 7 === 0 ? 1 : 0, is_active: 1, total_stock: stk * 3,
               variants: [
                 { id: pid * 10 + 1, product_id: pid, sku: `A09-${pad}-S`, size: 'S', color, color_hex: '#1A1A1A', stock: stk },
@@ -152,17 +165,19 @@
       const rateCfg = data.gold_rate || { rate_24k_per_gram: 85.0 };
       for (let i = 0; i < base.length; i++) base[i] = enrichJewelry(base[i], rateCfg);
       let idx = 0;
-      for (let di = 0; di < tbl.designs.length; di++) {
-        const [dEn, dFa, colId, baseW] = tbl.designs[di];
+      // Interleaved order: spec -> gem -> design so every neighboring card is a different jewelry piece & studio photo!
+      for (let si = 0; si < tbl.specs.length; si++) {
+        const [karat, gtype, specFa, makingPct, wMult] = tbl.specs[si];
         for (let gi = 0; gi < tbl.gems.length; gi++) {
           const [gEn, gFa, stoneCost] = tbl.gems[gi];
-          for (let si = 0; si < tbl.specs.length; si++) {
-            const [karat, gtype, specFa, makingPct, wMult] = tbl.specs[si];
+          for (let di = 0; di < tbl.designs.length; di++) {
+            const [dEn, dFa, colId, baseW] = tbl.designs[di];
             idx++; if (idx <= 12) continue;
-            const pid = idx, pad = String(pid).padStart(5, '0'), imgNum = String(((pid - 1) % 54) + 1).padStart(2, '0');
+            const pid = idx, pad = String(pid).padStart(5, '0');
             const weight = Number((baseW * wMult + ((di * 3 + gi) % 9) * 0.25).toFixed(2));
             const col = colById[colId] || { name: 'Rings', name_fa: 'انگشتر طلا', slug: 'rings' };
             const gFaClean = String(gFa).replace(/VVS1/gi, 'پاک‌تراش درجه یک');
+            const stem = pickStem('jewelry', `${dEn} ${dFa} ${col.slug} ${gEn}`, si + gi + pid);
             base.push(enrichJewelry({
               id: pid, collection_id: colId, collection_name: col.name, collection_name_fa: col.name_fa || col.name, collection_slug: col.slug,
               name: `${karat}K ${gEn} ${dEn} #${pad}`,
@@ -176,8 +191,8 @@
               making_charge_value: makingPct, discount_percent: pid % 6 === 0 ? 5.0 : 0.0, manual_price_override: null,
               certificate_code: `AG-DEMO-${pad}`, warranty_info: 'Lifetime Hallmark Warranty',
               return_policy: '30-Day Insured Return', shipping_eta: '2-3 Days Insured Courier',
-              image_url: pickSemanticImg('jewelry', `${dEn} ${dFa} ${col.slug} ${gEn}`),
-              mobile_image_url: `./images/jewelry_${imgNum}_mobile.webp`,
+              image_url: `./images/${stem}.webp?v=${IMG_VER}`,
+              mobile_image_url: `./images/${stem}_mobile.webp?v=${IMG_VER}`,
               stock: 3 + ((pid * 5) % 24), is_featured: pid % 8 === 0 ? 1 : 0,
               is_gift: colId === 9 || pid % 4 === 0 ? 1 : 0, is_active: 1
             }, rateCfg));
